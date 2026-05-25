@@ -45,14 +45,7 @@ export default function ContactSection() {
       bg="var(--espresso)"
       style={{ padding: "120px 0 80px" }}
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: 72,
-          alignItems: "start",
-        }}
-      >
+      <div className="contact-grid">
         {/* Left - headline */}
         <div>
           <Reveal>
@@ -192,13 +185,11 @@ export default function ContactSection() {
 
       {/* Footer */}
       <div
+        className="contact-footer"
         style={{
           marginTop: 80,
           paddingTop: 32,
           borderTop: "1px solid rgba(245,230,211,0.12)",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
         }}
       >
         <p style={{ fontSize: 13, color: "rgba(245,230,211,0.35)" }}>

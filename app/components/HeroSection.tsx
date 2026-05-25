@@ -69,6 +69,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
+      className="hero-section"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -76,7 +77,6 @@ export default function HeroSection() {
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        padding: "0 48px",
       }}
     >
       <HeroOrb />
@@ -85,7 +85,7 @@ export default function HeroSection() {
       <div
         style={{
           position: "absolute",
-          left: 48,
+          left: 20,
           top: "18%",
           width: 1,
           height: 80,
@@ -166,11 +166,12 @@ export default function HeroSection() {
           style={{
             marginTop: 28,
             display: "flex",
+            flexWrap: "wrap",
             gap: 10,
             ...entrance(0.7),
           }}
         >
-          {["Network Engineering", "Data Center Switching", "BGP / VXLAN / EVPN"].map((t) => (
+          {["Network Engineering", "Data Center Switching", "BGP / VXLAN / EVPN"].map((t: string) => (
             <span
               key={t}
               className="tag"

@@ -91,12 +91,7 @@ function ProjectCard({
           borderRadius: 16,
           overflow: "hidden",
           height: "100%",
-          minHeight:
-            project.size === "large"
-              ? 420
-              : project.size === "medium"
-                ? 360
-                : 200,
+          minHeight: 220,
           transition:
             "transform .45s cubic-bezier(.2,0,0,1), box-shadow .45s",
           transform: hovered ? "translateY(-6px)" : "none",
@@ -141,6 +136,7 @@ function ProjectCard({
 
         {/* Hover overlay */}
         <div
+          className="project-overlay"
           style={{
             position: "absolute",
             inset: 0,
@@ -150,19 +146,14 @@ function ProjectCard({
             display: "flex",
             flexDirection: "column",
             justifyContent: "flex-end",
-            padding: project.size === "large" ? 32 : 20,
+            padding: 20,
           }}
         >
           <h3
             style={{
               fontFamily: "var(--serif)",
               color: "#fff",
-              fontSize:
-                project.size === "large"
-                  ? 32
-                  : project.size === "medium"
-                    ? 24
-                    : 20,
+              fontSize: 22,
               fontWeight: 400,
               marginBottom: 6,
               transform: hovered ? "none" : "translateY(12px)",
@@ -215,13 +206,13 @@ function ProjectCard({
 
         {/* Always-visible title */}
         <div
+          className="project-title-bar"
           style={{
             position: "absolute",
             bottom: 0,
             left: 0,
             right: 0,
-            padding:
-              project.size === "large" ? "24px 32px" : "16px 20px",
+            padding: "16px 20px",
             background:
               "linear-gradient(transparent, rgba(44,24,16,0.7))",
             opacity: hovered ? 0 : 1,
@@ -232,7 +223,7 @@ function ProjectCard({
             style={{
               fontFamily: "var(--serif)",
               color: "#fff",
-              fontSize: project.size === "large" ? 28 : 18,
+              fontSize: 20,
               fontWeight: 400,
             }}
           >
@@ -299,14 +290,7 @@ export default function ProjectsSection() {
       </Reveal>
 
       {/* Bento grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gridAutoRows: "minmax(180px, auto)",
-          gap: 16,
-        }}
-      >
+      <div className="projects-bento">
         {projectsData.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} />
         ))}

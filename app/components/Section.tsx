@@ -22,7 +22,7 @@ export function Section({
       className={className}
       style={{ padding: "120px 0", background: bg || "transparent", ...style }}
     >
-      <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "0 48px" }}>
+      <div className="section-inner">
         {children}
       </div>
     </section>

@@ -130,7 +130,7 @@ function TimelineNode({
         </p>
         <div
           style={{
-            maxHeight: expanded ? 200 : 0,
+            maxHeight: expanded ? 600 : 0,
             overflow: "hidden",
             transition:
               "max-height .5s cubic-bezier(.2,0,0,1), opacity .4s",
@@ -263,14 +263,7 @@ export default function ExperienceSection() {
         </h2>
       </Reveal>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1.4fr 1fr",
-          gap: 72,
-          alignItems: "start",
-        }}
-      >
+      <div className="experience-grid">
         {/* Timeline */}
         <div>
           {experienceData.map((item, i) => (

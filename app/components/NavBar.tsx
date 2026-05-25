@@ -11,6 +11,7 @@ const links = [
 
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -28,14 +29,27 @@ export default function NavBar() {
           fontSize: 18,
           color: "var(--espresso)",
           fontWeight: 400,
+          position: "relative",
+          zIndex: 102,
         }}
       >
         MM
       </a>
-      <ul className="nav-links">
+      <button
+        className={`nav-hamburger ${menuOpen ? "open" : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <ul className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href}>{l.label}</a>
+            <a href={l.href} onClick={() => setMenuOpen(false)}>
+              {l.label}
+            </a>
           </li>
         ))}
       </ul>

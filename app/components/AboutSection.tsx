@@ -153,14 +153,7 @@ export default function AboutSection() {
     <Section id="about" bg="var(--cream)">
       <SectionLabel>About</SectionLabel>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1.3fr",
-          gap: 60,
-          alignItems: "start",
-        }}
-      >
+      <div className="about-grid">
         {/* Portrait */}
         <Reveal direction="left">
           <div
